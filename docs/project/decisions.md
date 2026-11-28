@@ -49,3 +49,13 @@ Ghi theo thứ tự thời gian. Khi một quyết định bị thay đổi, kh�
 | D-43 | 28/11/2026 | Repo giữ public. Thông tin giúp lách hệ thống chống spam (ngưỡng, danh sách từ khoá) không đưa lên repo | ✅ | CLAUDE.md |
 | D-44 | 28/11/2026 | Triển khai phương án A: Vercel (Next.js + NestJS serverless) + Neon + Cloudflare R2 + Resend; việc theo lịch xử lý khi có request + cron GitHub Actions | ✅ | [deployment](../architecture/deployment.md) |
 | D-45 | 28/11/2026 | Công cụ AI: Spec Kit v1.4.5 làm quy trình chính theo từng tính năng; giữ 5 skill Superpowers không trùng vai trò (TDD, systematic-debugging, verification-before-completion, receiving-code-review, finishing-a-development-branch); plugin unslop (heydamir). Cài ở phạm vi dự án | ✅ | CLAUDE.md |
+| D-46 | 28/11/2026 | Ban hành hiến pháp dự án v1.0.0 (`.specify/memory/constitution.md`): 6 nguyên tắc, trong đó ẩn danh / quyền riêng tư và test trước là không thoả hiệp | ✅ | constitution |
+| D-47 | 28/11/2026 | Ẩn / khôi phục bài không ghi đè trạng thái bình luận; hiển thị bình luận suy ra từ trạng thái bài lúc đọc | ✅ | post-lifecycle |
+| D-48 | 28/11/2026 | Chuyển trạng thái bài / bình luận chạy trong transaction, khoá dòng bằng `SELECT ... FOR UPDATE`, kiểm tra lại trạng thái trước khi cập nhật; người đến sau nhận "Đã được xử lý" | ✅ | BR-MOD-02 |
+| D-49 | 28/11/2026 | Người gửi bị khoá khi bài đang chờ: bài vẫn ở hàng chờ, Moderator tự quyết; hàng chờ hiện nhãn "Người gửi đang bị khoá" | ✅ | BR-MOD-03, Q-32 |
+| D-50 | 28/11/2026 | Mã công khai `#N` cấp lúc bài được duyệt | ✅ | BR-POST-01 |
+| D-51 | 28/11/2026 | Người gửi tự ẩn bài thì không tự hiện lại được, phải liên hệ Super Admin; người gửi xem được bài của mình bị ẩn kèm lý do | ✅ | BR-OWN-08, 09 |
+| D-52 | 28/11/2026 | Bài bị từ chối có nút "Gửi lại" tạo bài mới điền sẵn nội dung | ✅ | BR-OWN-07 |
+| D-53 | 28/11/2026 | Bài chờ duyệt không tự huỷ; hàng chờ xếp cũ nhất lên đầu (xem lại sau nếu cần). Giới hạn bài / ngày tính theo lần gửi, kể cả bài đã rút | ✅ | BR-MOD-01, BR-BLOCK-06 |
+| D-54 | 28/11/2026 | Người viết tự ẩn (xoá mềm) được bình luận của mình | ✅ | BR-CMT-07 |
+| D-55 | 28/11/2026 | Bình luận bị ẩn mà có trả lời: trả lời vẫn hiện, chỗ gốc ghi "Bình luận đã bị xoá" (tự ẩn) hoặc "Bình luận đã bị ẩn" (kiểm duyệt) | ✅ | BR-CMT-08 |

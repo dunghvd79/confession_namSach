@@ -46,6 +46,7 @@ Ký hiệu: ✅ Đã chốt · ⏳ Đề xuất, chờ chốt · 🔜 Để sau
 | BR-BLOCK-03 | Mốc thời gian: Moderator 1h / 24h. Super Admin 3 / 7 / 30 ngày / vĩnh viễn | ✅ D-17 |
 | BR-BLOCK-04 | Khoá bắt buộc ghi lý do. Người bị khoá thấy thanh thông báo gồm lý do và thời điểm hết khoá | ✅ D-17 |
 | BR-BLOCK-05 | Giới hạn tự động số bài mỗi ngày và số bình luận mỗi phút. Giá trị do Super Admin cấu hình, không ghi trong tài liệu công khai | ✅ D-17, D-36 |
+| BR-BLOCK-06 | Giới hạn số bài mỗi ngày tính theo **lần gửi**, kể cả bài đã rút | ✅ D-53 |
 
 Lý do không chặn đăng nhập: tạo tài khoản Google mới rất dễ nên chặn đăng nhập không giúp gì thêm. Ngược lại, người bị khoá cần đăng nhập được để đọc lý do và thời hạn.
 
@@ -73,6 +74,8 @@ Bản phác thảo nếu sau này làm, giữ lại để tham khảo:
 | BR-CMT-04 | Bình luận bị M người khác nhau báo cáo thì tự ẩn tạm, chờ Moderator xem | ✅ D-16, D-36 |
 | BR-CMT-05 | Bình luận có tuỳ chọn ẩn danh như bài viết | ✅ D-03 |
 | BR-CMT-06 | Trả lời lồng **tối đa 3 cấp**. Trả lời sâu hơn thì xếp ở cấp 3, kèm @tên người được trả lời | ✅ D-33, D-41 |
+| BR-CMT-07 | Người viết tự ẩn (xoá mềm) được bình luận của mình | ✅ D-54 |
+| BR-CMT-08 | Bình luận bị ẩn mà có trả lời: trả lời vẫn hiện; chỗ gốc ghi \"Bình luận đã bị xoá\" (tự ẩn) hoặc \"Bình luận đã bị ẩn\" (kiểm duyệt) | ✅ D-55 |
 
 > Giá trị N, M và các giới hạn tự động: Super Admin cấu hình trong hệ thống, không ghi trong tài liệu công khai (repo public).
 
@@ -88,6 +91,29 @@ Bản phác thảo nếu sau này làm, giữ lại để tham khảo:
 | BR-OWN-04 | Nhận thông báo khi bài được duyệt / bị từ chối / bị ẩn, kèm lý do | ✅ D-08 |
 | BR-OWN-05 | Không ai tự duyệt bài của mình. Bài của Moderator do Moderator khác hoặc Super Admin duyệt. Bài của Super Admin do Moderator duyệt | ✅ D-18 |
 | BR-OWN-06 | **Không** sửa được bài, kể cả khi đang chờ duyệt. Muốn sửa thì rút bài rồi gửi lại | ✅ D-35 |
+| BR-OWN-07 | Bài bị từ chối có nút \"Gửi lại\": tạo bài mới điền sẵn nội dung cũ, bài cũ giữ trạng thái bị từ chối | ✅ D-52 |
+| BR-OWN-08 | Bài người gửi tự ẩn thì không tự hiện lại được, phải liên hệ Super Admin | ✅ D-51 |
+| BR-OWN-09 | Người gửi xem được bài của mình bị Moderator / SA ẩn, kèm lý do | ✅ D-51 |
+
+---
+
+## BR-POST — Bài viết
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-POST-01 | Mã công khai `#N` cấp lúc bài được duyệt, để dãy số liền mạch | ✅ D-50 |
+
+Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), [comment-lifecycle.md](../sequences/comment-lifecycle.md).
+
+---
+
+## BR-MOD — Hàng chờ kiểm duyệt
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-MOD-01 | Bài chờ duyệt không tự huỷ. Hàng chờ xếp bài cũ nhất lên đầu và hiện thời gian đã chờ | ✅ D-53 |
+| BR-MOD-02 | Hai người cùng xử lý một bài / bình luận: khoá dòng (`SELECT ... FOR UPDATE`) trong transaction, kiểm tra lại trạng thái; người đến sau nhận "Đã được xử lý" | ✅ D-48 |
+| BR-MOD-03 | Bài của người đang bị khoá vẫn ở hàng chờ, có nhãn "Người gửi đang bị khoá" | ✅ D-49 (cách hiện với bài ẩn danh: Q-32) |
 
 ---
 
