@@ -19,6 +19,7 @@ Website để học sinh một trường THPT gửi confession (công khai hoặ
 - Yêu cầu xem danh tính người gửi ẩn danh (Moderator gửi, Super Admin duyệt)
 - Khoá tương tác: Moderator khoá tạm, Super Admin khoá dài hạn
 - Quản lý Moderator, cấu hình hệ thống, nhật ký thao tác, thống kê
+- Yêu cầu xoá tài khoản (người dùng gửi, Super Admin thực hiện)
 
 ## Để sau (🔜)
 
@@ -27,15 +28,16 @@ Website để học sinh một trường THPT gửi confession (công khai hoặ
 - Hẹn giờ đăng bài
 - AI hỗ trợ kiểm duyệt (gắn chủ đề, cảnh báo nội dung xấu)
 - Moderator chỉnh sửa bài trong hàng chờ (D-15)
+- Người dùng tự xoá tài khoản không cần SA (BR-ACC-02)
 - Xoá vĩnh viễn (chưa quyết có làm hay không)
 
 ## Lộ trình thiết kế
 
 | Bước | Nội dung | Thư mục | Trạng thái |
 |---|---|---|---|
-| 1 | Actor, phân quyền, quy tắc nghiệp vụ | requirements/ | Đang làm |
-| 2 | Vòng đời bài viết, bình luận; use case | sequences/, use-cases/ | |
-| 3 | Mô hình dữ liệu | database/ | |
+| 1 | Actor, phân quyền, quy tắc nghiệp vụ | requirements/ | ✅ Xong |
+| 2 | Vòng đời bài viết, bình luận; use case | sequences/, use-cases/ | ✅ Xong (đặc tả chi tiết từng UC viết dần khi làm spec) |
+| 3 | Mô hình dữ liệu | database/ | Tiếp theo |
 | 4 | Kiến trúc và chọn công nghệ | architecture/ | |
 | 5 | Đặc tả API | api/ | |
 | 6 | Màn hình và luồng UI | ui/ | |

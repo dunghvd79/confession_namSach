@@ -17,10 +17,13 @@ Ký hiệu: ✅ Đã chốt · ⏳ Đề xuất, chờ chốt · 🔜 Để sau
 | BR-ANON-07 | Mọi lần gửi yêu cầu, duyệt, từ chối và mọi lần Super Admin xem trực tiếp đều ghi nhật ký | ✅ D-14 |
 | BR-ANON-08 | Các thao tác thường ngày **không cần** lộ danh tính: ẩn bài, khoá tạm "tác giả của bài này". Hệ thống tự áp lên đúng tài khoản | ✅ D-14 |
 | BR-ANON-09 | Yêu cầu có lý do "nguy cơ tự hại" hoặc "đe doạ / bạo lực" là **khẩn**: gửi email ngay cho Super Admin | ✅ D-14, D-30 |
-| BR-ANON-10 | **Không** báo cho người gửi khi danh tính bị xem. Trang Quy định ghi rõ chính sách và công khai số lần xem danh tính mỗi tháng | ✅ D-30 |
+| BR-ANON-10 | **Không** báo cho người gửi khi danh tính bị xem. Trang Quy định ghi rõ chính sách và công khai số lần xem danh tính mỗi tháng | ✅ D-30, D-58 |
 | BR-ANON-11 | Yêu cầu không được xử lý sau **72 giờ** thì tự huỷ, Moderator gửi lại được | ✅ D-30 |
 | BR-ANON-12 | Yêu cầu khẩn chưa xử lý sau **1 giờ** thì gửi email nhắc lại | ✅ D-30 |
 | BR-ANON-13 | Kênh báo khẩn trong MVP là email. Telegram bot để sau | ✅ D-30 / 🔜 |
+| BR-ANON-14 | Lượt khoá tạo từ nội dung ẩn danh: Moderator chỉ thấy "Tác giả của một nội dung ẩn danh" + liên kết tới nội dung, không thấy tên | ✅ D-56 |
+| BR-ANON-15 | Yêu cầu được duyệt cho Moderator xem danh tính trong **7 ngày**, chỉ gồm tên hiển thị + email. Hết hạn phải gửi yêu cầu mới | ✅ D-57 |
+| BR-ANON-16 | Moderator tự huỷ được yêu cầu đang chờ. SA từ chối phải ghi lý do. Mỗi lần mở xem danh tính đều ghi nhật ký | ✅ D-57 |
 
 ---
 
@@ -113,7 +116,23 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 |---|---|---|
 | BR-MOD-01 | Bài chờ duyệt không tự huỷ. Hàng chờ xếp bài cũ nhất lên đầu và hiện thời gian đã chờ | ✅ D-53 |
 | BR-MOD-02 | Hai người cùng xử lý một bài / bình luận: khoá dòng (`SELECT ... FOR UPDATE`) trong transaction, kiểm tra lại trạng thái; người đến sau nhận "Đã được xử lý" | ✅ D-48 |
-| BR-MOD-03 | Bài của người đang bị khoá vẫn ở hàng chờ, có nhãn "Người gửi đang bị khoá" | ✅ D-49 (cách hiện với bài ẩn danh: Q-32) |
+| BR-MOD-03 | Bài của người đang bị khoá vẫn ở hàng chờ, có nhãn "Người gửi đang bị khoá" | ✅ D-49, D-56 |
+
+---
+
+## BR-NOTI — Thông báo
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-NOTI-01 | Thông báo cho người dùng chỉ hiện trong web. Email chỉ dùng để báo khẩn cho Super Admin | ✅ D-60 |
+
+---
+
+## BR-REACT — Cảm xúc
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-REACT-01 | 5 loại: thích, thương, haha, wow, buồn. Mỗi người một cảm xúc trên mỗi bài, đổi hoặc bỏ được | ✅ D-61 |
 
 ---
 
@@ -138,7 +157,10 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 
 | Mã | Quy tắc | |
 |---|---|---|
-| BR-ACC-01 | MVP không có xoá vĩnh viễn. Người muốn xoá tài khoản liên hệ Super Admin để xử lý thủ công | ✅ D-34 |
+| BR-ACC-01 | Người dùng bấm "Yêu cầu xoá tài khoản" trong trang hồ sơ; Super Admin xác nhận (gõ email tài khoản) và thực hiện trong trang admin. Dữ liệu cá nhân bị xoá thật; nội dung đã đăng giữ lại với tác giả "Tài khoản đã xoá" | ✅ D-34, D-63 |
+| BR-ACC-03 | Sau khi xoá, đăng nhập lại bằng cùng tài khoản Google tạo ra tài khoản mới hoàn toàn, không liên kết với tài khoản cũ | ✅ D-65 |
+| BR-ACC-04 | Khi gửi yêu cầu xoá, người dùng chọn được "Ẩn luôn toàn bộ bài và bình luận của tôi" (ẩn dạng `AUTHOR`). Không chọn thì nội dung giữ nguyên, tác giả hiện "Tài khoản đã xoá" | ✅ D-65 |
+| BR-ACC-05 | Tài khoản có vụ việc đang mở (yêu cầu xem danh tính đang chờ, đang bị khoá, báo cáo chưa xử lý): trang admin cảnh báo; SA chọn xoá ngay hoặc tạm hoãn. Tạm hoãn phải ghi lý do và thông báo cho người yêu cầu | ✅ D-65 |
 | BR-ACC-02 | Sau này: người dùng tự xoá tài khoản, nội dung đã đăng giữ lại nhưng hiện "Tài khoản đã xoá" | 🔜 D-34 |
 
 ---

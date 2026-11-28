@@ -32,7 +32,10 @@ em là rủi ro nghiêm trọng nhất của hệ thống.
 
 ### III. Kiểm duyệt an toàn và truy vết được
 
-- Không có xoá vĩnh viễn. Gỡ nội dung = ẩn (xoá mềm); chỉ Super Admin khôi phục (D-05, D-34).
+- Không có xoá vĩnh viễn **nội dung**. Gỡ nội dung = ẩn (xoá mềm); chỉ Super Admin khôi phục (D-05).
+- Ngoại lệ duy nhất: khi xoá tài khoản theo yêu cầu của chủ tài khoản, **dữ liệu cá nhân** (email,
+  mã Google, ảnh, các trường tuỳ chọn) được xoá thật và không khôi phục; nội dung đã đăng vẫn giữ
+  (D-63, D-64, BR-ACC-01).
 - Thao tác ẩn PHẢI có xác nhận bằng chuỗi gõ lại (bài: mã bài; bình luận: `XÁC NHẬN`) và lý do
   theo danh mục (D-06, D-35).
 - Khoá tài khoản PHẢI có lý do và thời hạn theo quyền của người khoá (D-07, D-17).
@@ -117,4 +120,4 @@ Lý do: dự án một người làm, chạy bằng gói miễn phí.
   II, III, IV hoặc V là lỗi chặn.
 - Hướng dẫn làm việc hằng ngày cho agent: `CLAUDE.md`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 1.0.1 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

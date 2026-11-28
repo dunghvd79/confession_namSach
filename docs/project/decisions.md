@@ -59,3 +59,13 @@ Ghi theo thứ tự thời gian. Khi một quyết định bị thay đổi, kh�
 | D-53 | 28/11/2026 | Bài chờ duyệt không tự huỷ; hàng chờ xếp cũ nhất lên đầu (xem lại sau nếu cần). Giới hạn bài / ngày tính theo lần gửi, kể cả bài đã rút | ✅ | BR-MOD-01, BR-BLOCK-06 |
 | D-54 | 28/11/2026 | Người viết tự ẩn (xoá mềm) được bình luận của mình | ✅ | BR-CMT-07 |
 | D-55 | 28/11/2026 | Bình luận bị ẩn mà có trả lời: trả lời vẫn hiện, chỗ gốc ghi "Bình luận đã bị xoá" (tự ẩn) hoặc "Bình luận đã bị ẩn" (kiểm duyệt) | ✅ | BR-CMT-08 |
+| D-56 | 28/11/2026 | Nhãn khoá trên hàng chờ chỉ ghi "Người gửi đang bị khoá", không kèm tên, áp dụng cả bài ẩn danh. Trong danh sách khoá Moderator xem được, lượt khoá tạo từ nội dung ẩn danh hiện "Tác giả của một nội dung ẩn danh" + liên kết tới nội dung, không hiện tên | ✅ | BR-MOD-03, BR-ANON-14 |
+| D-57 | 28/11/2026 | Yêu cầu xem danh tính: được duyệt thì Moderator xem trong 7 ngày; Moderator tự huỷ được yêu cầu đang chờ; thấy tên hiển thị + email; ghi nhật ký mỗi lần mở xem; SA từ chối phải ghi lý do | ✅ | identity-request-lifecycle |
+| D-58 | 28/11/2026 | Số liệu minh bạch hằng tháng = số yêu cầu được duyệt + số lần SA xem trực tiếp | ✅ | BR-ANON-10 |
+| D-59 | 28/11/2026 | Chốt danh mục use case UC-01 → UC-31; thiết kế phải dễ mở rộng (xem extensibility.md) | ✅ | use-cases |
+| D-60 | 28/11/2026 | Thông báo cho người dùng chỉ trong web; email chỉ dùng cho báo khẩn | ✅ | BR-NOTI-01 |
+| D-61 | 28/11/2026 | 5 loại cảm xúc (thích, thương, haha, wow, buồn); mỗi người một cảm xúc mỗi bài, đổi được | ✅ | BR-REACT-01 |
+| D-62 | 28/11/2026 | Duyệt 6 điểm mở rộng: danh mục lưu mã chữ (không enum DB); phân quyền RBAC theo quyền cụ thể + kiểm tra theo đối tượng; vòng đời là dữ liệu; sự kiện nghiệp vụ; kênh thông báo / lưu file qua interface; API `/api/v1` | ✅ | [extensibility](../architecture/extensibility.md) |
+| D-63 | 28/11/2026 | Xoá tài khoản theo phương án C: người dùng bấm "Yêu cầu xoá tài khoản" trong trang hồ sơ, Super Admin xác nhận và thực hiện trong trang admin. Không chọn "không cho xoá" vì Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (hiệu lực 01/01/2026) cho quyền yêu cầu xoá | ✅ | [account-deletion](../sequences/account-deletion.md) |
+| D-64 | 28/11/2026 | Sửa hiến pháp lên v1.0.1: xoá dữ liệu cá nhân khi xoá tài khoản là ngoại lệ của nguyên tắc III (nội dung vẫn chỉ ẩn, không xoá) | ✅ | constitution |
+| D-65 | 28/11/2026 | Xoá tài khoản: đăng nhập lại tạo tài khoản mới hoàn toàn; có ô tuỳ chọn ẩn toàn bộ bài và bình luận (ẩn dạng `AUTHOR`); có vụ việc đang mở thì trang admin cảnh báo, SA tự quyết xoá ngay hay tạm hoãn (ghi lý do, báo người yêu cầu) | ✅ | BR-ACC-03..05 |

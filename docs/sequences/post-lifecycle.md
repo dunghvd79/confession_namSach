@@ -1,6 +1,6 @@
 # Vòng đời bài viết
 
-> Trạng thái: ✅ đã chốt (D-47 → D-53). Còn mở: Q-32.
+> Trạng thái: ✅ đã chốt (D-47 → D-53). 
 > Dựa trên: BR-OWN, BR-HIDE, BR-MOD, BR-ANON, D-05, D-08, D-18, D-35.
 
 ## Sơ đồ trạng thái
@@ -51,5 +51,5 @@ Không có chuyển trạng thái nào khác. Đặc biệt:
 
 - **Ẩn bài không đổi trạng thái của bình luận** (D-47). Bình luận bị ẩn theo bài là do hệ thống *suy ra* từ trạng thái bài lúc đọc. Khôi phục bài thì bình luận trở lại đúng như cũ.
 - **Chống xử lý trùng** (D-48, BR-MOD-02): mọi chuyển trạng thái chạy trong transaction, khoá dòng bài bằng `SELECT ... FOR UPDATE`, kiểm tra lại trạng thái hiện tại rồi mới cập nhật. Người thứ hai nhận thông báo "Bài đã được xử lý".
-- **Người gửi bị khoá khi bài đang chờ** (D-49, BR-MOD-03): bài vẫn ở hàng chờ, Moderator tự quyết. Hàng chờ hiện nhãn "Người gửi đang bị khoá" để Moderator biết.
+- **Người gửi bị khoá khi bài đang chờ** (D-49, BR-MOD-03): bài vẫn ở hàng chờ, Moderator tự quyết. Hàng chờ hiện nhãn "Người gửi đang bị khoá", không kèm tên, kể cả với bài ẩn danh (D-56).
 - **Thứ tự hàng chờ**: bài cũ nhất lên đầu, hiện thời gian đã chờ (BR-MOD-01).
