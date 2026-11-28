@@ -1,0 +1,129 @@
+# Quy tắc nghiệp vụ
+
+Ký hiệu: ✅ Đã chốt · ⏳ Đề xuất, chờ chốt · 🔜 Để sau
+
+---
+
+## BR-ANON — Ẩn danh và xem danh tính
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-ANON-01 | Người gửi chọn công khai hoặc ẩn danh cho từng bài và từng bình luận | ✅ D-03 |
+| BR-ANON-02 | Bài / bình luận ẩn danh: người xem và Moderator đều chỉ thấy "Ẩn danh" | ✅ D-04 |
+| BR-ANON-03 | Moderator muốn biết người gửi: menu ⋯ → "Yêu cầu xem người gửi" → chọn lý do và mô tả → gửi Super Admin | ✅ D-04 |
+| BR-ANON-04 | Super Admin duyệt hoặc từ chối yêu cầu, kèm ghi chú. Super Admin cũng xem trực tiếp được | ✅ D-04 |
+| BR-ANON-05 | Danh mục lý do: đe doạ / bạo lực, nguy cơ tự hại, bắt nạt / bôi nhọ, spam, khác (bắt buộc mô tả) | ✅ D-14 |
+| BR-ANON-06 | Khi được duyệt, chỉ Moderator đã yêu cầu thấy người gửi, và chỉ của đúng bài / bình luận đó | ✅ D-14 |
+| BR-ANON-07 | Mọi lần gửi yêu cầu, duyệt, từ chối và mọi lần Super Admin xem trực tiếp đều ghi nhật ký | ✅ D-14 |
+| BR-ANON-08 | Các thao tác thường ngày **không cần** lộ danh tính: ẩn bài, khoá tạm "tác giả của bài này". Hệ thống tự áp lên đúng tài khoản | ✅ D-14 |
+| BR-ANON-09 | Yêu cầu có lý do "nguy cơ tự hại" hoặc "đe doạ / bạo lực" là **khẩn**: gửi email ngay cho Super Admin | ✅ D-14, D-30 |
+| BR-ANON-10 | **Không** báo cho người gửi khi danh tính bị xem. Trang Quy định ghi rõ chính sách và công khai số lần xem danh tính mỗi tháng | ✅ D-30 |
+| BR-ANON-11 | Yêu cầu không được xử lý sau **72 giờ** thì tự huỷ, Moderator gửi lại được | ✅ D-30 |
+| BR-ANON-12 | Yêu cầu khẩn chưa xử lý sau **1 giờ** thì gửi email nhắc lại | ✅ D-30 |
+| BR-ANON-13 | Kênh báo khẩn trong MVP là email. Telegram bot để sau | ✅ D-30 / 🔜 |
+
+---
+
+## BR-HIDE — Ẩn nội dung (xoá mềm)
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-HIDE-01 | Moderator và Super Admin chỉ được ẩn, không xoá vĩnh viễn | ✅ D-05 |
+| BR-HIDE-02 | Trước khi ẩn phải gõ lại một chuỗi để xác nhận | ✅ D-06 |
+| BR-HIDE-03 | Chuỗi xác nhận: **bài** gõ mã bài (ví dụ `#1234`); **bình luận** gõ `XÁC NHẬN` | ✅ D-35 |
+| BR-HIDE-04 | Ẩn bắt buộc chọn lý do theo danh mục. Người gửi nhận thông báo kèm lý do | ✅ D-35 |
+| BR-HIDE-05 | Chỉ Super Admin khôi phục được nội dung đã ẩn | ✅ |
+| BR-HIDE-06 | Ẩn bài thì toàn bộ bình luận của bài cũng ẩn theo; khôi phục bài thì bình luận hiện lại | ✅ D-35 |
+
+---
+
+## BR-BLOCK — Khoá tài khoản
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-BLOCK-01 | Moderator khoá tạm tối đa 24h. Super Admin khoá dài hạn, vĩnh viễn và gỡ khoá | ✅ D-07 |
+| BR-BLOCK-02 | Khoá là **chặn tương tác**: không gửi bài, bình luận, thả cảm xúc, báo cáo. Vẫn đăng nhập và đọc được | ✅ D-17 |
+| BR-BLOCK-03 | Mốc thời gian: Moderator 1h / 24h. Super Admin 3 / 7 / 30 ngày / vĩnh viễn | ✅ D-17 |
+| BR-BLOCK-04 | Khoá bắt buộc ghi lý do. Người bị khoá thấy thanh thông báo gồm lý do và thời điểm hết khoá | ✅ D-17 |
+| BR-BLOCK-05 | Giới hạn tự động số bài mỗi ngày và số bình luận mỗi phút. Giá trị do Super Admin cấu hình, không ghi trong tài liệu công khai | ✅ D-17, D-36 |
+
+Lý do không chặn đăng nhập: tạo tài khoản Google mới rất dễ nên chặn đăng nhập không giúp gì thêm. Ngược lại, người bị khoá cần đăng nhập được để đọc lý do và thời hạn.
+
+---
+
+## BR-EDIT — Quản trị viên chỉnh sửa bài (🔜 để sau)
+
+MVP **không có** chỉnh sửa bài của người khác (D-15). Bài cần sửa thì **từ chối kèm lý do** để người gửi tự viết lại.
+
+Bản phác thảo nếu sau này làm, giữ lại để tham khảo:
+- Chỉ sửa khi bài còn trong hàng chờ; bài đã đăng chỉ có thể ẩn.
+- Chỉ che tên người thật, xoá thông tin cá nhân, sửa chính tả; không đổi ý nội dung.
+- Lưu bản gốc và bản đã sửa; bài đăng lên có nhãn "Đã được quản trị viên chỉnh sửa".
+- Người gửi xem hai bản đặt cạnh nhau; không đồng ý thì tự ẩn bài.
+
+---
+
+## BR-CMT — Bình luận (mô hình lai)
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-CMT-01 | Mặc định bình luận hiện ngay, không cần duyệt | ✅ D-16 |
+| BR-CMT-02 | Từ khoá chia hai mức, Super Admin cấu hình: **cấm** (chặn gửi, báo người dùng sửa lại) và **nghi vấn** (vẫn nhận nhưng đưa vào hàng chờ, chưa hiện) | ✅ D-16 |
+| BR-CMT-03 | Bình luận của tài khoản mới (dưới N ngày) hoặc từng bị khoá thì vào hàng chờ | ✅ D-16, D-36 |
+| BR-CMT-04 | Bình luận bị M người khác nhau báo cáo thì tự ẩn tạm, chờ Moderator xem | ✅ D-16, D-36 |
+| BR-CMT-05 | Bình luận có tuỳ chọn ẩn danh như bài viết | ✅ D-03 |
+| BR-CMT-06 | Trả lời lồng **tối đa 3 cấp**. Trả lời sâu hơn thì xếp ở cấp 3, kèm @tên người được trả lời | ✅ D-33, D-41 |
+
+> Giá trị N, M và các giới hạn tự động: Super Admin cấu hình trong hệ thống, không ghi trong tài liệu công khai (repo public).
+
+---
+
+## BR-OWN — Quyền của người gửi với bài của mình
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-OWN-01 | Trang "Bài của tôi" dành cho **mọi người đã gửi bài**, không phân biệt role | ✅ D-18 |
+| BR-OWN-02 | Rút bài khi đang chờ duyệt | ✅ D-08 |
+| BR-OWN-03 | Ẩn (xoá mềm) bài đã đăng của mình | ✅ D-08 |
+| BR-OWN-04 | Nhận thông báo khi bài được duyệt / bị từ chối / bị ẩn, kèm lý do | ✅ D-08 |
+| BR-OWN-05 | Không ai tự duyệt bài của mình. Bài của Moderator do Moderator khác hoặc Super Admin duyệt. Bài của Super Admin do Moderator duyệt | ✅ D-18 |
+| BR-OWN-06 | **Không** sửa được bài, kể cả khi đang chờ duyệt. Muốn sửa thì rút bài rồi gửi lại | ✅ D-35 |
+
+---
+
+## BR-PROF — Hồ sơ và dữ liệu cá nhân
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-PROF-01 | Sau lần đầu đăng nhập, bắt buộc qua form hồ sơ trước khi dùng các tính năng khác | ✅ D-09 |
+| BR-PROF-02 | Tên hiển thị: bắt buộc, 2–30 ký tự, không chứa từ cấm, **không cần duy nhất** | ✅ D-32 |
+| BR-PROF-03 | Ảnh đại diện: dùng ảnh Google, tải ảnh lên hoặc ảnh mặc định | ✅ D-32 |
+| BR-PROF-04 | Chưa cho tự khai lớp (vì chưa xác thực được). Tag lớp chỉ có sau khi xác thực lớp | ✅ D-32 / 🔜 D-12 |
+| BR-PROF-05 | Đổi tên hiển thị tối đa 1 lần / 30 ngày | ✅ D-32 |
+| BR-PROF-06 | Moderator bấm "Yêu cầu đổi tên" với tên mạo danh / phản cảm. Người dùng phải đổi tên ở lần vào tiếp theo mới dùng tiếp được | ✅ D-32 |
+| BR-PROF-07 | Bắt buộc tích "Đồng ý nội quy" ở form hồ sơ | ✅ D-32 |
+| BR-PROF-08 | Bắt buộc chỉ có: email (từ Google), tên hiển thị, ảnh đại diện. Số điện thoại, ngày sinh, địa chỉ là **tuỳ chọn**, không bắt buộc | ✅ D-39 |
+| BR-PROF-09 | SĐT, ngày sinh, địa chỉ **chỉ Super Admin xem được**. Không hiển thị công khai, Moderator không thấy, không trả về trong API công khai | ✅ D-42 |
+| BR-PROF-10 | Form ghi rõ các trường này không bắt buộc và chỉ quản trị viên cấp cao xem được | ✅ D-42 |
+
+---
+
+## BR-ACC — Tài khoản
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-ACC-01 | MVP không có xoá vĩnh viễn. Người muốn xoá tài khoản liên hệ Super Admin để xử lý thủ công | ✅ D-34 |
+| BR-ACC-02 | Sau này: người dùng tự xoá tài khoản, nội dung đã đăng giữ lại nhưng hiện "Tài khoản đã xoá" | 🔜 D-34 |
+
+---
+
+## BR-MEDIA — Ảnh
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-MEDIA-01 | Bài viết có thể kèm ảnh hoặc không | ✅ D-10 |
+| BR-MEDIA-02 | Tối đa 4 ảnh, mỗi ảnh ≤ 5MB, định dạng jpg / png / webp | ✅ D-31 |
+| BR-MEDIA-03 | Tự xoá metadata (EXIF, nhất là toạ độ GPS) khi tải lên | ✅ D-20 |
+| BR-MEDIA-04 | Server thu nhỏ ảnh (cạnh dài tối đa 1920px) và chuyển sang webp | ✅ D-31 |
+| BR-MEDIA-05 | Ảnh được duyệt cùng bài | ✅ D-31 |
+| BR-MEDIA-06 | Bình luận chưa có ảnh trong MVP | ✅ D-31 |

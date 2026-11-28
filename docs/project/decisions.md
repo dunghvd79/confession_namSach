@@ -1,0 +1,49 @@
+# Nhật ký quyết định
+
+Ghi theo thứ tự thời gian. Khi một quyết định bị thay đổi, không xoá dòng cũ mà đánh dấu "Thay bởi D-xx".
+
+| Mã | Ngày | Quyết định | Trạng thái | Chi tiết |
+|---|---|---|---|---|
+| D-01 | 28/11/2026 | Toàn hệ thống đăng nhập bằng Google, không có đăng ký bằng mật khẩu | ✅ | [actors](../requirements/actors-and-permissions.md#4-xác-thực) |
+| D-02 | 28/11/2026 | Không giới hạn tên miền email, trước mắt chấp nhận người ngoài trường đăng nhập | ✅ | Q-01 (đổi tên role) |
+| D-03 | 28/11/2026 | Ẩn danh là tuỳ chọn, áp dụng cho cả bài viết và bình luận | ✅ | BR-ANON |
+| D-04 | 28/11/2026 | Moderator **không** thấy người gửi ẩn danh. Muốn xem phải gửi yêu cầu (menu ⋯) và Super Admin duyệt | ✅ | BR-ANON-03..07 |
+| D-05 | 28/11/2026 | Moderator và Super Admin chỉ được **ẩn** (xoá mềm). Chưa có xoá vĩnh viễn | ✅ | BR-HIDE |
+| D-06 | 28/11/2026 | Thao tác ẩn phải xác nhận bằng cách gõ lại một chuỗi, chống bấm nhầm | ✅ | BR-HIDE-02 |
+| D-07 | 28/11/2026 | Moderator được khoá tạm (tối đa 24 giờ), Super Admin khoá dài hạn hoặc vĩnh viễn | ✅ | BR-BLOCK |
+| D-08 | 28/11/2026 | Người gửi được rút bài đang chờ duyệt, ẩn (xoá mềm) bài đã đăng của mình, nhận thông báo và lý do khi bị từ chối | ✅ | BR-OWN |
+| D-09 | 28/11/2026 | Sau lần đầu đăng nhập Google, người dùng điền form hồ sơ hiển thị | ✅ | BR-PROF |
+| D-10 | 28/11/2026 | Bài viết có thể kèm ảnh hoặc không, tuỳ người dùng | ✅ | BR-MEDIA |
+| D-11 | 28/11/2026 | Có bình luận ngay từ MVP | ✅ | BR-CMT |
+| D-12 | 28/11/2026 | Xác thực lớp (gửi thông tin, Super Admin duyệt, gắn tag lớp) để sau | 🔜 | overview |
+| D-13 | 28/11/2026 | Facebook Page, Scheduler, AI Moderation để sau | 🔜 | overview |
+| D-14 | 28/11/2026 | Xem danh tính: lý do theo danh mục; chỉ người yêu cầu thấy, đúng bài đó; ghi nhật ký mọi thao tác; thao tác thường ngày không cần lộ danh tính; trường hợp khẩn báo ngay cho Super Admin | ✅ | BR-ANON-05..09 |
+| D-15 | 28/11/2026 | MVP **không có** Moderator chỉnh sửa bài. Bài cần sửa thì từ chối kèm lý do. Tính năng sửa để sau | 🔜 | BR-EDIT |
+| D-16 | 28/11/2026 | Bình luận theo mô hình lai: hiện ngay; từ khoá cấm / nghi vấn; tài khoản mới hoặc từng bị khoá vào hàng chờ; nhiều báo cáo thì tự ẩn tạm | ✅ | BR-CMT |
+| D-17 | 28/11/2026 | Khoá = chặn tương tác, không chặn đăng nhập. Moderator 1h / 24h; Super Admin 3 / 7 / 30 ngày / vĩnh viễn. Có giới hạn tự động | ✅ | BR-BLOCK |
+| D-18 | 28/11/2026 | "Bài của tôi" dành cho mọi người gửi bài. Không ai tự duyệt bài của mình | ✅ | BR-OWN |
+| D-19 | 28/11/2026 | Đổi role `STUDENT` thành `USER`. "Đã xác thực lớp" sau này là thuộc tính tài khoản, không phải role | ✅ | actors |
+| D-20 | 28/11/2026 | Xoá metadata (EXIF / GPS) của ảnh khi tải lên | ✅ | BR-MEDIA-03 |
+| D-21 | 28/11/2026 | Không tách admin thành app riêng: một frontend, khu `/admin` tải riêng khi cần | ✅ | [repo-structure](../architecture/repo-structure.md) |
+| D-22 | 28/11/2026 | Monorepo có `packages/shared` cho mã dùng chung backend / frontend | ✅ | [repo-structure](../architecture/repo-structure.md) |
+| D-23 | 28/11/2026 | Tài liệu API: mỗi tài nguyên một file, quy ước chung viết một lần trong `docs/api/README.md`, có `_template.md`, mỗi endpoint tham chiếu UC / BR | ✅ | [api](../api/README.md) |
+| D-24 | 28/11/2026 | Tên thư mục app: `apps/backend`, `apps/frontend` | ✅ | [repo-structure](../architecture/repo-structure.md) |
+| D-25 | 28/11/2026 | Toàn bộ dự án dùng TypeScript | ✅ | [repo-structure](../architecture/repo-structure.md) |
+| D-26 | 28/11/2026 | Thư viện kiểm tra dữ liệu dùng chung: Zod | ✅ | [repo-structure](../architecture/repo-structure.md) |
+| D-27 | 28/11/2026 | Kiến trúc backend: modular monolith | ✅ | [repo-structure](../architecture/repo-structure.md) |
+| D-28 | 28/11/2026 | Framework backend: NestJS (mỗi module nghiệp vụ là một Nest module) | ✅ | [repo-structure](../architecture/repo-structure.md) |
+| D-29 | 28/11/2026 | Framework frontend: Next.js | ✅ | [repo-structure](../architecture/repo-structure.md) |
+| D-30 | 28/11/2026 | Xem danh tính: không báo người gửi, công khai số lần xem mỗi tháng; yêu cầu tự huỷ sau 72h; khẩn thì nhắc lại sau 1h; báo khẩn qua email | ✅ | BR-ANON-09..13 |
+| D-31 | 28/11/2026 | Ảnh: tối đa 4, ≤ 5MB, jpg/png/webp; thu nhỏ 1920px, chuyển webp; duyệt cùng bài; bình luận không có ảnh | ✅ | BR-MEDIA |
+| D-32 | 28/11/2026 | Form hồ sơ: tên 2–30 ký tự không cần duy nhất, ảnh đại diện, đồng ý nội quy, đổi tên 1 lần / 30 ngày, Moderator yêu cầu đổi tên được | ✅ | BR-PROF |
+| D-33 | 28/11/2026 | Bình luận trả lời lồng nhiều cấp như Facebook | ✅ | BR-CMT-06, Q-22 |
+| D-34 | 28/11/2026 | Không có xoá vĩnh viễn; muốn xoá tài khoản thì liên hệ Super Admin xử lý thủ công | ✅ | BR-ACC |
+| D-35 | 28/11/2026 | Ẩn bài gõ mã bài, ẩn bình luận gõ `XÁC NHẬN`; bắt buộc lý do; ẩn bài kéo theo bình luận; người gửi không sửa bài, muốn sửa thì rút và gửi lại | ✅ | BR-HIDE, BR-OWN-06 |
+| D-36 | 28/11/2026 | Đã chốt giá trị mặc định cho các ngưỡng chống spam. Vì repo public, giá trị không ghi ở đây mà lưu trong `docs/_private/` (không đưa lên git); khi code thì nạp từ cấu hình, không viết cứng | ✅ | BR-CMT, BR-BLOCK-05 |
+| D-37 | 28/11/2026 | Triển khai: chi phí 0 đồng, dùng tên miền phụ miễn phí của nhà cung cấp | ✅ | Q-20 |
+| D-38 | 28/11/2026 | NestJS lo đăng nhập Google và cấp cookie httpOnly; Next.js chuyển tiếp `/api/*` sang NestJS (một tên miền, không CORS) | ✅ | repo-structure |
+| D-39 | 28/11/2026 | Dữ liệu cá nhân: bắt buộc chỉ email, tên hiển thị, ảnh. SĐT, ngày sinh, địa chỉ là tuỳ chọn | ✅ | BR-PROF-08, Q-23 |
+| D-40 | 28/11/2026 | Git: repo GitHub `dunghvd79/confession_namSach`, nhánh `main` + `feat/...`, `fix/...`, `docs/...`; commit theo Conventional Commits, tiếng Anh | ✅ | CLAUDE.md |
+| D-41 | 28/11/2026 | Bình luận lồng tối đa 3 cấp | ✅ | BR-CMT-06 |
+| D-42 | 28/11/2026 | SĐT, ngày sinh, địa chỉ (tuỳ chọn) chỉ Super Admin xem được | ✅ | BR-PROF-09 |
+| D-43 | 28/11/2026 | Repo giữ public. Thông tin giúp lách hệ thống chống spam (ngưỡng, danh sách từ khoá) không đưa lên repo | ✅ | CLAUDE.md |
