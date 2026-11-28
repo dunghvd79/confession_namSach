@@ -29,6 +29,23 @@ Tất cả nằm trong [docs/](docs/). Bắt đầu từ [docs/README.md](docs/R
 
 Monorepo npm workspaces: `apps/backend`, `apps/frontend` (gồm cả khu `/admin`), `packages/shared`. TypeScript toàn bộ, kiểm tra dữ liệu bằng Zod. Backend NestJS (modular monolith), frontend Next.js. Triển khai còn mở (Q-20, Q-21). Chi tiết: [docs/architecture/repo-structure.md](docs/architecture/repo-structure.md).
 
+## Skill và quy trình (D-45)
+
+| Công cụ | Dùng khi | Ghi ra đâu |
+|---|---|---|
+| `docs/` (D / Q / BR / UC) | Phân tích, thiết kế mức **toàn hệ thống**. Là nguồn sự thật về nghiệp vụ | `docs/` |
+| **Spec Kit** `/speckit-*` | Giai đoạn code, **mỗi tính năng một vòng**: constitution (một lần) → specify → clarify → plan → tasks → analyze → implement → converge | `.specify/`, `specs/NNN-ten-tinh-nang/` |
+| Superpowers: `test-driven-development` | Trong `/speckit-implement`: viết test trước, thấy fail rồi mới code | |
+| Superpowers: `systematic-debugging` | Gặp bug, test fail: tìm nguyên nhân gốc trước khi sửa | |
+| Superpowers: `verification-before-completion` | Trước khi báo "xong", commit, tạo PR: phải chạy lệnh kiểm chứng | |
+| Superpowers: `receiving-code-review` | Khi nhận góp ý review | |
+| Superpowers: `finishing-a-development-branch` | Xong một nhánh: chọn merge / PR / giữ lại | |
+| `unslop` (plugin) | Làm đẹp giao diện, bỏ dấu vết "AI làm" | |
+
+Quy tắc phối hợp:
+- Spec của một tính năng phải **dẫn chiếu** `BR-xxx` / `UC-xx` trong `docs/`, không chép lại quy tắc. Nếu lúc specify / clarify phát sinh quyết định mới về nghiệp vụ thì ghi vào `docs/project/decisions.md`.
+- Không cài các skill Superpowers trùng vai trò với Spec Kit (brainstorming, writing-plans, executing-plans, subagent-driven-development, using-superpowers). Danh sách và giấy phép: `.claude/skills/THIRD_PARTY_NOTICES.md`.
+
 ## Git
 
 - Remote: `https://github.com/dunghvd79/confession_namSach.git`, tài khoản GitHub `dunghvd79`.
