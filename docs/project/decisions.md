@@ -47,3 +47,5 @@ Ghi theo thứ tự thời gian. Khi một quyết định bị thay đổi, kh�
 | D-41 | 28/11/2026 | Bình luận lồng tối đa 3 cấp | ✅ | BR-CMT-06 |
 | D-42 | 28/11/2026 | SĐT, ngày sinh, địa chỉ (tuỳ chọn) chỉ Super Admin xem được | ✅ | BR-PROF-09 |
 | D-43 | 28/11/2026 | Repo giữ public. Thông tin giúp lách hệ thống chống spam (ngưỡng, danh sách từ khoá) không đưa lên repo | ✅ | CLAUDE.md |
+| D-44 | 28/11/2026 | Triển khai phương án A: Vercel (Next.js + NestJS serverless) + Neon + Cloudflare R2 + Resend; việc theo lịch xử lý khi có request + cron GitHub Actions | ✅ | [deployment](../architecture/deployment.md) |
+| D-45 | 28/11/2026 | Công cụ AI: Spec Kit v1.4.5 làm quy trình chính theo từng tính năng; giữ 5 skill Superpowers không trùng vai trò (TDD, systematic-debugging, verification-before-completion, receiving-code-review, finishing-a-development-branch); plugin unslop (heydamir). Cài ở phạm vi dự án | ✅ | CLAUDE.md |
