@@ -34,7 +34,7 @@ Ghi theo thứ tự thời gian. Khi một quyết định bị thay đổi, kh�
 | D-28 | 28/11/2026 | Framework backend: NestJS (mỗi module nghiệp vụ là một Nest module) | ✅ | [repo-structure](../architecture/repo-structure.md) |
 | D-29 | 28/11/2026 | Framework frontend: Next.js | ✅ | [repo-structure](../architecture/repo-structure.md) |
 | D-30 | 28/11/2026 | Xem danh tính: không báo người gửi, công khai số lần xem mỗi tháng; yêu cầu tự huỷ sau 72h; khẩn thì nhắc lại sau 1h; báo khẩn qua email | ✅ | BR-ANON-09..13 |
-| D-31 | 28/11/2026 | Ảnh: tối đa 4, ≤ 5MB, jpg/png/webp; thu nhỏ 1920px, chuyển webp; duyệt cùng bài; bình luận không có ảnh | ✅ | BR-MEDIA |
+| D-31 | 28/11/2026 | Ảnh: tối đa 4, ≤ 5MB, jpg/png/webp; thu nhỏ 1920px, chuyển webp; duyệt cùng bài; bình luận không có ảnh (**giới hạn dung lượng và kích thước thay bởi D-82**) | ✅ | BR-MEDIA |
 | D-32 | 28/11/2026 | Form hồ sơ: tên 2–30 ký tự không cần duy nhất, ảnh đại diện, đồng ý nội quy, đổi tên 1 lần / 30 ngày, Moderator yêu cầu đổi tên được | ✅ | BR-PROF |
 | D-33 | 28/11/2026 | Bình luận trả lời lồng nhiều cấp như Facebook | ✅ | BR-CMT-06, Q-22 |
 | D-34 | 28/11/2026 | Không có xoá vĩnh viễn; muốn xoá tài khoản thì liên hệ Super Admin xử lý thủ công | ✅ | BR-ACC |
@@ -47,7 +47,7 @@ Ghi theo thứ tự thời gian. Khi một quyết định bị thay đổi, kh�
 | D-41 | 28/11/2026 | Bình luận lồng tối đa 3 cấp | ✅ | BR-CMT-06 |
 | D-42 | 28/11/2026 | SĐT, ngày sinh, địa chỉ (tuỳ chọn) chỉ Super Admin xem được | ✅ | BR-PROF-09 |
 | D-43 | 28/11/2026 | Repo giữ public. Thông tin giúp lách hệ thống chống spam (ngưỡng, danh sách từ khoá) không đưa lên repo | ✅ | CLAUDE.md |
-| D-44 | 28/11/2026 | Triển khai phương án A: Vercel (Next.js + NestJS serverless) + Neon + Cloudflare R2 + Resend; việc theo lịch xử lý khi có request + cron GitHub Actions | ✅ | [deployment](../architecture/deployment.md) |
+| D-44 | 28/11/2026 | Triển khai phương án A: Vercel (Next.js + NestJS serverless) + Neon + Cloudflare R2 + Resend; việc theo lịch xử lý khi có request + cron GitHub Actions (**phần cron thay bởi D-81**) | ✅ | [deployment](../architecture/deployment.md) |
 | D-45 | 28/11/2026 | Công cụ AI: Spec Kit v1.4.5 làm quy trình chính theo từng tính năng; giữ 5 skill Superpowers không trùng vai trò (TDD, systematic-debugging, verification-before-completion, receiving-code-review, finishing-a-development-branch); plugin unslop (heydamir). Cài ở phạm vi dự án | ✅ | CLAUDE.md |
 | D-46 | 28/11/2026 | Ban hành hiến pháp dự án v1.0.0 (`.specify/memory/constitution.md`): 6 nguyên tắc, trong đó ẩn danh / quyền riêng tư và test trước là không thoả hiệp | ✅ | constitution |
 | D-47 | 28/11/2026 | Ẩn / khôi phục bài không ghi đè trạng thái bình luận; hiển thị bình luận suy ra từ trạng thái bài lúc đọc | ✅ | post-lifecycle |
@@ -82,3 +82,7 @@ Ghi theo thứ tự thời gian. Khi một quyết định bị thay đổi, kh�
 | D-76 | 29/11/2026 | Người dùng huỷ được yêu cầu xoá tài khoản đang chờ | ✅ | BR-ACC-06 |
 | D-77 | 29/11/2026 | Mỗi bài thuộc tối đa một chủ đề (có thể để trống) | ✅ | BR-POST-02 |
 | D-78 | 29/11/2026 | Thả cảm xúc trên cả bài và bình luận, cùng 5 loại, mỗi người một cảm xúc trên mỗi bài / bình luận. Lưu thành hai bảng `post_reactions`, `comment_reactions` để giữ khoá ngoại | ✅ | BR-REACT |
+| D-79 | 29/11/2026 | Phiên đăng nhập: cookie chứa **mã phiên ngẫu nhiên** (không phải JWT access token), `HttpOnly`/`Secure`/`SameSite=Lax`; DB lưu bản băm; 30 ngày trượt; role đọc lại mỗi request; chống CSRF bằng kiểm tra `Origin` | ✅ | [system-overview](../architecture/system-overview.md) |
+| D-80 | 29/11/2026 | Email khẩn gửi bằng địa chỉ gửi thử của Resend tới chính email của SA, không cần tên miền; kiểm tra lại lúc code | ✅ | [system-overview](../architecture/system-overview.md) |
+| D-81 | 29/11/2026 | Cron dùng **cron-job.org** thay cho GitHub Actions (repo public không có commit 60 ngày thì GitHub tắt lịch; lịch GitHub hay trễ). 4 việc: nhắc yêu cầu khẩn (15 phút), dọn thông báo, dọn phiên hết hạn, dọn ảnh không gắn bài (hằng ngày) | ✅ | [system-overview](../architecture/system-overview.md) |
+| D-82 | 29/11/2026 | Tải ảnh theo phương án A: trình duyệt thu nhỏ + chuyển webp (~85%), mỗi ảnh một request; server xử lý lại bằng sharp (xoay theo EXIF rồi xoá metadata, sRGB, webp ~90%). Giới hạn **tối đa ~4 megapixel** thay cho cạnh dài 1920px (giữ nét ảnh chụp màn hình dài); ảnh gốc chọn từ máy **≤ 15MB** | ✅ | [system-overview](../architecture/system-overview.md), BR-MEDIA |

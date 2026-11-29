@@ -23,7 +23,7 @@
 | | Supabase free | 500MB DB; **tạm dừng cả project sau 1 tuần** không dùng | |
 | Lưu ảnh | **Cloudflare R2** | 5GB (theo trang chính thức), không tính phí băng thông tải xuống | |
 | Gửi email | **Resend** | Khoảng 100 email / ngày, 3.000 / tháng (nguồn bên thứ ba) | Đủ cho báo khẩn |
-| Việc theo lịch | **GitHub Actions (schedule)** hoặc kiểm tra khi có request | Miễn phí với repo public | Chỉ cần nếu backend là serverless |
+| Việc theo lịch | **cron-job.org** (D-81, thay GitHub Actions) + kiểm tra khi có request | Miễn phí | Chỉ cần nếu backend là serverless |
 
 ## Phương án
 

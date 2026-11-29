@@ -183,8 +183,8 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 | Mã | Quy tắc | |
 |---|---|---|
 | BR-MEDIA-01 | Bài viết có thể kèm ảnh hoặc không | ✅ D-10 |
-| BR-MEDIA-02 | Tối đa 4 ảnh, mỗi ảnh ≤ 5MB, định dạng jpg / png / webp | ✅ D-31 |
+| BR-MEDIA-02 | Tối đa 4 ảnh, định dạng jpg / png / webp. Ảnh gốc chọn từ máy ≤ 15MB | ✅ D-31, D-82 |
 | BR-MEDIA-03 | Tự xoá metadata (EXIF, nhất là toạ độ GPS) khi tải lên | ✅ D-20 |
-| BR-MEDIA-04 | Server thu nhỏ ảnh (cạnh dài tối đa 1920px) và chuyển sang webp | ✅ D-31 |
+| BR-MEDIA-04 | Ảnh lưu tối đa ~4 megapixel, định dạng webp. Trình duyệt thu nhỏ trước khi gửi; server luôn xử lý lại (xoay theo EXIF, xoá metadata, sRGB) | ✅ D-82 |
 | BR-MEDIA-05 | Ảnh được duyệt cùng bài | ✅ D-31 |
 | BR-MEDIA-06 | Bình luận chưa có ảnh trong MVP | ✅ D-31 |
