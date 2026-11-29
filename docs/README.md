@@ -24,6 +24,7 @@
 3. [requirements/actors-and-permissions.md](requirements/actors-and-permissions.md): ai được làm gì
 4. [requirements/business-rules.md](requirements/business-rules.md): quy tắc chi tiết
 5. [project/open-questions.md](project/open-questions.md): việc cần chốt tiếp
+6. [project/lessons-learned.md](project/lessons-learned.md): các lỗi hay gặp và checklist tránh lỗi
 
 ## Quy ước
 

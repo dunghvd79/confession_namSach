@@ -16,6 +16,7 @@ Tất cả nằm trong [docs/](docs/). Bắt đầu từ [docs/README.md](docs/R
 1. [docs/project/decisions.md](docs/project/decisions.md): những gì đã chốt
 2. [docs/project/open-questions.md](docs/project/open-questions.md): việc đang chờ chốt
 3. [docs/project/overview.md](docs/project/overview.md): lộ trình, đang ở bước nào
+4. [docs/project/lessons-learned.md](docs/project/lessons-learned.md): **các lỗi hay gặp**. Chạy checklist ở đầu file trước khi chốt quy tắc, bảng, endpoint hay spec. Phát hiện lỗi mới có khả năng lặp lại thì thêm mục `L-xx`
 
 ## Quy ước khi cập nhật tài liệu
 
