@@ -69,3 +69,16 @@ Ghi theo thứ tự thời gian. Khi một quyết định bị thay đổi, kh�
 | D-63 | 28/11/2026 | Xoá tài khoản theo phương án C: người dùng bấm "Yêu cầu xoá tài khoản" trong trang hồ sơ, Super Admin xác nhận và thực hiện trong trang admin. Không chọn "không cho xoá" vì Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (hiệu lực 01/01/2026) cho quyền yêu cầu xoá | ✅ | [account-deletion](../sequences/account-deletion.md) |
 | D-64 | 28/11/2026 | Sửa hiến pháp lên v1.0.1: xoá dữ liệu cá nhân khi xoá tài khoản là ngoại lệ của nguyên tắc III (nội dung vẫn chỉ ẩn, không xoá) | ✅ | constitution |
 | D-65 | 28/11/2026 | Xoá tài khoản: đăng nhập lại tạo tài khoản mới hoàn toàn; có ô tuỳ chọn ẩn toàn bộ bài và bình luận (ẩn dạng `AUTHOR`); có vụ việc đang mở thì trang admin cảnh báo, SA tự quyết xoá ngay hay tạm hoãn (ghi lý do, báo người yêu cầu) | ✅ | BR-ACC-03..05 |
+| D-66 | 28/11/2026 | ORM: Drizzle (có sẵn khoá dòng `FOR UPDATE`, sinh schema Zod từ bảng, nhẹ cho serverless) | ✅ | [database](../database/conventions.md) |
+| D-67 | 28/11/2026 | Khoá chính UUID v7 cho mọi bảng; mã công khai `#N` của bài là cột riêng tăng dần | ✅ | [database](../database/conventions.md) |
+| D-68 | 28/11/2026 | Nhật ký thao tác: một bảng chung, chỉ thêm, không sửa / xoá; ghi ai, làm gì, đối tượng, chi tiết JSON, thời điểm; không lưu IP | ✅ | [database](../database/conventions.md) |
+| D-69 | 28/11/2026 | Tìm kiếm gõ không dấu được, dùng `unaccent` + `pg_trgm` của PostgreSQL (tìm theo trigram, không dùng full-text search) | ✅ | [database](../database/conventions.md) |
+| D-70 | 28/11/2026 | Mặc định dữ liệu: `timestamptz` (UTC, hiển thị giờ VN); số cảm xúc / bình luận đếm lúc đọc; cấu hình trong bảng + schema Zod, ngưỡng ban đầu từ biến môi trường; thông báo giữ 90 ngày; migration của Drizzle commit vào repo | ✅ | [database](../database/conventions.md) |
+| D-71 | 29/11/2026 | Tác giả bài / bình luận ẩn danh: cột `author_id` trong bảng nội dung + 3 lớp chặn (schema Zod cho response, một hàm hiển thị tác giả duy nhất, test tự động kiểm tra mọi API công khai) | ✅ | [database](../database/conventions.md) |
+| D-72 | 29/11/2026 | Giới hạn số bài tính theo 24 giờ trượt (không theo ngày lịch); thông báo cho biết thời điểm gửi tiếp được | ✅ | BR-BLOCK-06 |
+| D-73 | 29/11/2026 | Kết nối database: `pg` Pool nhỏ + chuỗi kết nối pooled của Neon; kiểm tra lại tài liệu Neon / Vercel ở bước 4 | ✅ | [database](../database/conventions.md) |
+| D-74 | 29/11/2026 | Lý do báo cáo: spam; quấy rối / bắt nạt; nội dung người lớn / bạo lực; lộ thông tin cá nhân người khác; khác (bắt buộc mô tả). Báo cáo bài chỉ vào hàng chờ, không tự ẩn | ✅ | BR-REP |
+| D-75 | 29/11/2026 | Mã `#N` cấp bằng bảng `counters` có khoá dòng, không dùng sequence (tránh nhảy số) | ✅ | [erd](../database/erd.md) |
+| D-76 | 29/11/2026 | Người dùng huỷ được yêu cầu xoá tài khoản đang chờ | ✅ | BR-ACC-06 |
+| D-77 | 29/11/2026 | Mỗi bài thuộc tối đa một chủ đề (có thể để trống) | ✅ | BR-POST-02 |
+| D-78 | 29/11/2026 | Thả cảm xúc trên cả bài và bình luận, cùng 5 loại, mỗi người một cảm xúc trên mỗi bài / bình luận. Lưu thành hai bảng `post_reactions`, `comment_reactions` để giữ khoá ngoại | ✅ | BR-REACT |

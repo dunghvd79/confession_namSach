@@ -27,7 +27,7 @@ Tất cả nằm trong [docs/](docs/). Bắt đầu từ [docs/README.md](docs/R
 
 ## Công nghệ đã chốt
 
-Monorepo npm workspaces: `apps/backend`, `apps/frontend` (gồm cả khu `/admin`), `packages/shared`. TypeScript toàn bộ, kiểm tra dữ liệu bằng Zod. Backend NestJS (modular monolith), frontend Next.js. Triển khai còn mở (Q-20, Q-21). Chi tiết: [docs/architecture/repo-structure.md](docs/architecture/repo-structure.md).
+Monorepo npm workspaces: `apps/backend`, `apps/frontend` (gồm cả khu `/admin`), `packages/shared`. TypeScript toàn bộ, kiểm tra dữ liệu bằng Zod. Backend NestJS (modular monolith), frontend Next.js, ORM Drizzle. Triển khai: Vercel + Neon + R2 + Resend (D-44); NestJS lo đăng nhập, Next.js chuyển tiếp `/api/*` (D-38). Chi tiết: [docs/architecture/repo-structure.md](docs/architecture/repo-structure.md).
 
 ## Skill và quy trình (D-45)
 

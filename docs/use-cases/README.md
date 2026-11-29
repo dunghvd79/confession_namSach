@@ -24,8 +24,8 @@
 | UC-08 | Quản lý "Bài của tôi": xem trạng thái và lý do, rút bài, tự ẩn, gửi lại | users, posts | BR-OWN |
 | UC-09 | Bình luận / trả lời (công khai / ẩn danh) | comments | BR-CMT |
 | UC-10 | Tự ẩn bình luận của mình | comments | BR-CMT-07, 08 |
-| UC-11 | Thả cảm xúc | reactions | BR-REACT-01 |
-| UC-12 | Báo cáo bài / bình luận vi phạm | reports | BR-CMT-04 |
+| UC-11 | Thả cảm xúc trên bài / bình luận | reactions | BR-REACT |
+| UC-12 | Báo cáo bài / bình luận vi phạm | reports | BR-REP, BR-CMT-04 |
 | UC-13 | Xem thông báo (chỉ trong web) | notifications | BR-OWN-04, BR-NOTI-01 |
 | UC-32 | Gửi yêu cầu xoá tài khoản | users | D-34, [luồng](../sequences/account-deletion.md) |
 

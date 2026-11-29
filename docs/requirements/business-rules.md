@@ -49,7 +49,7 @@ Ký hiệu: ✅ Đã chốt · ⏳ Đề xuất, chờ chốt · 🔜 Để sau
 | BR-BLOCK-03 | Mốc thời gian: Moderator 1h / 24h. Super Admin 3 / 7 / 30 ngày / vĩnh viễn | ✅ D-17 |
 | BR-BLOCK-04 | Khoá bắt buộc ghi lý do. Người bị khoá thấy thanh thông báo gồm lý do và thời điểm hết khoá | ✅ D-17 |
 | BR-BLOCK-05 | Giới hạn tự động số bài mỗi ngày và số bình luận mỗi phút. Giá trị do Super Admin cấu hình, không ghi trong tài liệu công khai | ✅ D-17, D-36 |
-| BR-BLOCK-06 | Giới hạn số bài mỗi ngày tính theo **lần gửi**, kể cả bài đã rút | ✅ D-53 |
+| BR-BLOCK-06 | Giới hạn số bài tính theo **lần gửi** (kể cả bài đã rút) trong **24 giờ trượt**; bị chặn thì báo thời điểm gửi tiếp được | ✅ D-53, D-72 |
 
 Lý do không chặn đăng nhập: tạo tài khoản Google mới rất dễ nên chặn đăng nhập không giúp gì thêm. Ngược lại, người bị khoá cần đăng nhập được để đọc lý do và thời hạn.
 
@@ -104,7 +104,8 @@ Bản phác thảo nếu sau này làm, giữ lại để tham khảo:
 
 | Mã | Quy tắc | |
 |---|---|---|
-| BR-POST-01 | Mã công khai `#N` cấp lúc bài được duyệt, để dãy số liền mạch | ✅ D-50 |
+| BR-POST-01 | Mã công khai `#N` cấp lúc bài được duyệt, để dãy số liền mạch | ✅ D-50, D-75 |
+| BR-POST-02 | Mỗi bài thuộc tối đa một chủ đề, có thể để trống | ✅ D-77 |
 
 Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), [comment-lifecycle.md](../sequences/comment-lifecycle.md).
 
@@ -117,6 +118,16 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 | BR-MOD-01 | Bài chờ duyệt không tự huỷ. Hàng chờ xếp bài cũ nhất lên đầu và hiện thời gian đã chờ | ✅ D-53 |
 | BR-MOD-02 | Hai người cùng xử lý một bài / bình luận: khoá dòng (`SELECT ... FOR UPDATE`) trong transaction, kiểm tra lại trạng thái; người đến sau nhận "Đã được xử lý" | ✅ D-48 |
 | BR-MOD-03 | Bài của người đang bị khoá vẫn ở hàng chờ, có nhãn "Người gửi đang bị khoá" | ✅ D-49, D-56 |
+
+---
+
+## BR-REP — Báo cáo vi phạm
+
+| Mã | Quy tắc | |
+|---|---|---|
+| BR-REP-01 | Lý do: spam; quấy rối / bắt nạt; nội dung người lớn / bạo lực; lộ thông tin cá nhân người khác; khác (bắt buộc mô tả) | ✅ D-74 |
+| BR-REP-02 | Mỗi người chỉ báo cáo một nội dung một lần | ✅ D-74 |
+| BR-REP-03 | Báo cáo **bài** chỉ đưa vào hàng chờ của Moderator, không tự ẩn. Tự ẩn chỉ áp dụng cho bình luận (BR-CMT-04) | ✅ D-74 |
 
 ---
 
@@ -133,6 +144,7 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 | Mã | Quy tắc | |
 |---|---|---|
 | BR-REACT-01 | 5 loại: thích, thương, haha, wow, buồn. Mỗi người một cảm xúc trên mỗi bài, đổi hoặc bỏ được | ✅ D-61 |
+| BR-REACT-02 | Thả cảm xúc được cả trên bình luận, cùng 5 loại, mỗi người một cảm xúc trên mỗi bình luận | ✅ D-78 |
 
 ---
 
@@ -161,6 +173,7 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 | BR-ACC-03 | Sau khi xoá, đăng nhập lại bằng cùng tài khoản Google tạo ra tài khoản mới hoàn toàn, không liên kết với tài khoản cũ | ✅ D-65 |
 | BR-ACC-04 | Khi gửi yêu cầu xoá, người dùng chọn được "Ẩn luôn toàn bộ bài và bình luận của tôi" (ẩn dạng `AUTHOR`). Không chọn thì nội dung giữ nguyên, tác giả hiện "Tài khoản đã xoá" | ✅ D-65 |
 | BR-ACC-05 | Tài khoản có vụ việc đang mở (yêu cầu xem danh tính đang chờ, đang bị khoá, báo cáo chưa xử lý): trang admin cảnh báo; SA chọn xoá ngay hoặc tạm hoãn. Tạm hoãn phải ghi lý do và thông báo cho người yêu cầu | ✅ D-65 |
+| BR-ACC-06 | Người dùng huỷ được yêu cầu xoá tài khoản khi còn đang chờ | ✅ D-76 |
 | BR-ACC-02 | Sau này: người dùng tự xoá tài khoản, nội dung đã đăng giữ lại nhưng hiện "Tài khoản đã xoá" | 🔜 D-34 |
 
 ---
