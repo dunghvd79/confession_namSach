@@ -127,4 +127,12 @@ Endpoint cho Moderator và SA nằm dưới `/api/v1/admin/*`, có **schema resp
 | [comments.md](comments.md) | ✅ |
 | [reactions.md](reactions.md) | ✅ |
 | [notifications.md](notifications.md) | ✅ |
-| me.md, auth.md, reports.md, identity-requests.md, blocks.md, admin.md, config.md, audit-logs.md | Chưa viết |
+| [auth.md](auth.md) | ✅ |
+| [me.md](me.md) | ✅ |
+| [reports.md](reports.md) | ✅ |
+| [identity-requests.md](identity-requests.md) | ✅ |
+| [blocks.md](blocks.md) | ✅ |
+| [admin.md](admin.md) | ✅ |
+| [config.md](config.md) | ✅ |
+| [audit-logs.md](audit-logs.md) | ✅ |
+| [internal.md](internal.md) | ✅ |

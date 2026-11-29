@@ -179,7 +179,7 @@ Bình luận **không** có cột lặp lại trạng thái của bài; việc �
 
 **`blocks`**: `user_id`, `created_by`, `reason_code`, `note`, `starts_at`, `ends_at` (NULL = vĩnh viễn), `lifted_by`, `lifted_at`. `source_type` + `source_id` ghi nội dung đã dẫn tới lượt khoá, để Moderator thấy "Tác giả của một nội dung ẩn danh" thay vì tên (D-56). Đang khoá = chưa gỡ và (`ends_at` NULL hoặc còn hạn), tính lúc đọc.
 
-**`identity_requests`**: `target_type` + `target_id`, `requester_id`, `reason_code`, `description`, `is_urgent`, `status` (`PENDING` / `APPROVED` / `REJECTED` / `EXPIRED` / `CANCELLED`), `decided_by`, `decided_at`, `decision_note`, `access_expires_at` (= lúc duyệt + 7 ngày), `reminder_sent_at`. Chỉ mục duy nhất một phần: mỗi Moderator chỉ có một yêu cầu `PENDING` cho cùng nội dung.
+**`identity_requests`**: `target_type` + `target_id`, `requester_id`, `reason_code`, `description`, `is_urgent`, `status` (`PENDING` / `APPROVED` / `REJECTED` / `EXPIRED` / `CANCELLED`), `decided_by`, `decided_at`, `decision_note`, `access_expires_at` (= lúc duyệt + 7 ngày), `alert_sent_at` (email khẩn đầu tiên đã gửi; trống thì cron gửi lại), `reminder_sent_at`. Chỉ mục duy nhất một phần: mỗi Moderator chỉ có một yêu cầu `PENDING` cho cùng nội dung.
 
 **`account_deletion_requests`**: `user_id`, `hide_all_content`, `status` (`PENDING` / `DEFERRED` / `COMPLETED` / `CANCELLED`), `decided_by`, `decided_at`, `defer_reason` (BR-ACC-04, 05).
 

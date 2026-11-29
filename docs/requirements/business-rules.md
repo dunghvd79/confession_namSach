@@ -50,6 +50,7 @@ Ký hiệu: ✅ Đã chốt · ⏳ Đề xuất, chờ chốt · 🔜 Để sau
 | BR-BLOCK-04 | Khoá bắt buộc ghi lý do. Người bị khoá thấy thanh thông báo gồm lý do và thời điểm hết khoá | ✅ D-17 |
 | BR-BLOCK-05 | Giới hạn tự động số bài mỗi ngày và số bình luận mỗi phút. Giá trị do Super Admin cấu hình, không ghi trong tài liệu công khai | ✅ D-17, D-36 |
 | BR-BLOCK-06 | Giới hạn số bài tính theo **lần gửi** (kể cả bài đã rút) trong **24 giờ trượt**; bị chặn thì báo thời điểm gửi tiếp được | ✅ D-53, D-72 |
+| BR-BLOCK-07 | Moderator chỉ khoá được User; SA khoá được User và Moderator; không ai khoá được SA | ✅ D-105 |
 
 Lý do không chặn đăng nhập: tạo tài khoản Google mới rất dễ nên chặn đăng nhập không giúp gì thêm. Ngược lại, người bị khoá cần đăng nhập được để đọc lý do và thời hạn.
 
@@ -135,6 +136,7 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 | BR-REP-02 | Mỗi người chỉ báo cáo một nội dung một lần | ✅ D-74 |
 | BR-REP-03 | Báo cáo **bài** chỉ đưa vào hàng chờ của Moderator, không tự ẩn. Tự ẩn chỉ áp dụng cho bình luận (BR-CMT-04) | ✅ D-74 |
 | BR-REP-04 | Giới hạn số báo cáo mỗi người theo giờ; giá trị do SA cấu hình, không ghi trong repo | ✅ D-90 |
+| BR-REP-05 | Moderator không thấy ai đã báo cáo, chỉ thấy số lượng, lý do, ghi chú. SA thấy người báo cáo | ✅ D-104 |
 
 ---
 
@@ -170,8 +172,8 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 | BR-PROF-02 | Tên hiển thị: bắt buộc, 2–30 ký tự, không chứa từ cấm, **không cần duy nhất** | ✅ D-32 |
 | BR-PROF-03 | Ảnh đại diện: dùng ảnh Google, tải ảnh lên hoặc ảnh mặc định | ✅ D-32 |
 | BR-PROF-04 | Chưa cho tự khai lớp (vì chưa xác thực được). Tag lớp chỉ có sau khi xác thực lớp | ✅ D-32 / 🔜 D-12 |
-| BR-PROF-05 | Đổi tên hiển thị tối đa 1 lần / 30 ngày | ✅ D-32 |
-| BR-PROF-06 | Moderator bấm "Yêu cầu đổi tên" với tên mạo danh / phản cảm. Người dùng phải đổi tên ở lần vào tiếp theo mới dùng tiếp được | ✅ D-32 |
+| BR-PROF-05 | Đổi tên hiển thị tối đa 1 lần / 30 ngày. Tên đặt lần đầu ở form hồ sơ không tính | ✅ D-32, D-102 |
+| BR-PROF-06 | Moderator bấm "Yêu cầu đổi tên" với tên mạo danh / phản cảm. Người dùng phải đổi tên ở lần vào tiếp theo mới dùng tiếp được. Khi bị yêu cầu thì được đổi ngay, bỏ qua giới hạn 30 ngày | ✅ D-32, D-103 |
 | BR-PROF-07 | Bắt buộc tích "Đồng ý nội quy" ở form hồ sơ | ✅ D-32 |
 | BR-PROF-08 | Bắt buộc chỉ có: email (từ Google), tên hiển thị, ảnh đại diện. Số điện thoại, ngày sinh, địa chỉ là **tuỳ chọn**, không bắt buộc | ✅ D-39 |
 | BR-PROF-09 | SĐT, ngày sinh, địa chỉ **chỉ Super Admin xem được**. Không hiển thị công khai, Moderator không thấy, không trả về trong API công khai | ✅ D-42 |

@@ -44,7 +44,7 @@
 | DELETE | `/posts/{number}/mute` | auth | UC-13 | notifications |
 | GET | `/config/public` (thông tin trường, nội quy, chủ đề, loại cảm xúc, lý do báo cáo) | — | UC-01, 03 | config |
 | GET | `/transparency` (số lần xem danh tính theo tháng) | — | UC-03 | config |
-| GET | `/health` (kiểm tra hệ thống còn chạy, không trả dữ liệu) | — | — | — |
+| GET | `/health` (kiểm tra hệ thống còn chạy, không trả dữ liệu) | — | — | internal |
 
 ## Quản trị (`/admin`)
 

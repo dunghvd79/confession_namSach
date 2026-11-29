@@ -105,3 +105,8 @@ Ghi theo thứ tự thời gian. Khi một quyết định bị thay đổi, kh�
 | D-99 | 29/11/2026 | Quy tắc không tự duyệt áp dụng cả bình luận: không tự duyệt bình luận chờ của mình, không tự giữ lại bình luận của mình bị báo cáo | ✅ | BR-OWN-05 |
 | D-100 | 29/11/2026 | Nhãn "Tác giả" trên bình luận của người viết bài; **không** gắn khi bài ẩn danh mà bình luận công khai (tránh lộ danh tính) | ✅ | BR-CMT-10 |
 | D-101 | 29/11/2026 | Thông báo kiểu Facebook: báo bình luận mới vào bài mình, trả lời bình luận mình, cảm xúc vào bài / bình luận mình, người khác bình luận vào bài mình đã bình luận, kết quả kiểm duyệt; **gộp** sự kiện cùng loại trên cùng nội dung; tắt thông báo theo bài; người ẩn danh luôn hiện "Ẩn danh"; trình duyệt hỏi số chưa đọc ~30–60 giây (không đẩy tức thì, không push notification trong MVP) | ✅ | BR-NOTI-02..06 |
+| D-102 | 29/11/2026 | Tên đặt lần đầu ở form hồ sơ không tính vào giới hạn đổi tên 30 ngày | ✅ | BR-PROF-05 |
+| D-103 | 29/11/2026 | Bị yêu cầu đổi tên thì được đổi ngay, bỏ qua giới hạn 30 ngày; đổi xong thì xoá cờ yêu cầu | ✅ | BR-PROF-06 |
+| D-104 | 29/11/2026 | Moderator không thấy người báo cáo (chỉ số lượng, lý do, ghi chú); SA thấy để điều tra lạm dụng | ✅ | BR-REP-05 |
+| D-105 | 29/11/2026 | Moderator chỉ khoá được User; SA khoá được User và Moderator; không ai khoá được SA | ✅ | BR-BLOCK-07 |
+| D-106 | 29/11/2026 | Moderator xem số liệu về nội dung và kiểm duyệt; số liệu người dùng, yêu cầu xem danh tính, lượt khoá, hiệu suất từng Moderator chỉ SA xem | ✅ | [admin](../api/admin.md) |
