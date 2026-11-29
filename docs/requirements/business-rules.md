@@ -79,6 +79,8 @@ Bản phác thảo nếu sau này làm, giữ lại để tham khảo:
 | BR-CMT-06 | Trả lời lồng **tối đa 3 cấp**. Trả lời sâu hơn thì xếp ở cấp 3, kèm @tên người được trả lời | ✅ D-33, D-41 |
 | BR-CMT-07 | Người viết tự ẩn (xoá mềm) được bình luận của mình | ✅ D-54 |
 | BR-CMT-08 | Bình luận bị ẩn mà có trả lời: trả lời vẫn hiện; chỗ gốc ghi \"Bình luận đã bị xoá\" (tự ẩn) hoặc \"Bình luận đã bị ẩn\" (kiểm duyệt) | ✅ D-55 |
+| BR-CMT-09 | Nội dung bình luận 1–1000 ký tự | ✅ D-94 |
+| BR-CMT-10 | Bình luận của người viết bài có nhãn "Tác giả", **trừ khi** bài ẩn danh mà bình luận công khai | ✅ D-100 |
 
 > Giá trị N, M và các giới hạn tự động: Super Admin cấu hình trong hệ thống, không ghi trong tài liệu công khai (repo public).
 
@@ -92,7 +94,7 @@ Bản phác thảo nếu sau này làm, giữ lại để tham khảo:
 | BR-OWN-02 | Rút bài khi đang chờ duyệt | ✅ D-08 |
 | BR-OWN-03 | Ẩn (xoá mềm) bài đã đăng của mình | ✅ D-08 |
 | BR-OWN-04 | Nhận thông báo khi bài được duyệt / bị từ chối / bị ẩn, kèm lý do | ✅ D-08 |
-| BR-OWN-05 | Không ai tự duyệt bài của mình. Bài của Moderator do Moderator khác hoặc Super Admin duyệt. Bài của Super Admin do Moderator duyệt | ✅ D-18 |
+| BR-OWN-05 | Không ai tự duyệt bài của mình. Bài của Moderator do Moderator khác hoặc Super Admin duyệt. Bài của Super Admin do Moderator duyệt Áp dụng cả bình luận: không tự duyệt bình luận chờ của mình, không tự giữ lại bình luận của mình bị báo cáo | ✅ D-18, D-99 |
 | BR-OWN-06 | **Không** sửa được bài, kể cả khi đang chờ duyệt. Muốn sửa thì rút bài rồi gửi lại | ✅ D-35 |
 | BR-OWN-07 | Bài bị từ chối có nút \"Gửi lại\": tạo bài mới điền sẵn nội dung cũ, bài cũ giữ trạng thái bị từ chối | ✅ D-52 |
 | BR-OWN-08 | Bài người gửi tự ẩn thì không tự hiện lại được, phải liên hệ Super Admin | ✅ D-51 |
@@ -106,6 +108,9 @@ Bản phác thảo nếu sau này làm, giữ lại để tham khảo:
 |---|---|---|
 | BR-POST-01 | Mã công khai `#N` cấp lúc bài được duyệt, để dãy số liền mạch | ✅ D-50, D-75 |
 | BR-POST-02 | Mỗi bài thuộc tối đa một chủ đề, có thể để trống | ✅ D-77 |
+| BR-POST-03 | Nội dung bài 10–5000 ký tự | ✅ D-94 |
+| BR-POST-04 | Người gửi tự chọn chủ đề (không bắt buộc); Moderator đổi được khi duyệt | ✅ D-95 |
+| BR-POST-05 | Bài chứa **từ cấm** bị chặn ngay lúc gửi. Bài chứa **từ nghi vấn** vẫn vào hàng chờ, các từ đó được tô sáng cho Moderator | ✅ D-96 |
 
 Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), [comment-lifecycle.md](../sequences/comment-lifecycle.md).
 
@@ -118,6 +123,7 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 | BR-MOD-01 | Bài chờ duyệt không tự huỷ. Hàng chờ xếp bài cũ nhất lên đầu và hiện thời gian đã chờ | ✅ D-53 |
 | BR-MOD-02 | Hai người cùng xử lý một bài / bình luận: khoá dòng (`SELECT ... FOR UPDATE`) trong transaction, kiểm tra lại trạng thái; người đến sau nhận "Đã được xử lý" | ✅ D-48 |
 | BR-MOD-03 | Bài của người đang bị khoá vẫn ở hàng chờ, có nhãn "Người gửi đang bị khoá" | ✅ D-49, D-56 |
+| BR-MOD-04 | Lý do từ chối / ẩn (dùng chung): Spam; Quấy rối / bắt nạt; Người lớn / bạo lực; Lộ thông tin cá nhân hoặc nêu tên thật người khác; Không phù hợp nội quy; Trùng lặp; Khác (bắt buộc ghi chú) | ✅ D-98 |
 
 ---
 
@@ -128,6 +134,7 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 | BR-REP-01 | Lý do: spam; quấy rối / bắt nạt; nội dung người lớn / bạo lực; lộ thông tin cá nhân người khác; khác (bắt buộc mô tả) | ✅ D-74 |
 | BR-REP-02 | Mỗi người chỉ báo cáo một nội dung một lần | ✅ D-74 |
 | BR-REP-03 | Báo cáo **bài** chỉ đưa vào hàng chờ của Moderator, không tự ẩn. Tự ẩn chỉ áp dụng cho bình luận (BR-CMT-04) | ✅ D-74 |
+| BR-REP-04 | Giới hạn số báo cáo mỗi người theo giờ; giá trị do SA cấu hình, không ghi trong repo | ✅ D-90 |
 
 ---
 
@@ -136,6 +143,11 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 | Mã | Quy tắc | |
 |---|---|---|
 | BR-NOTI-01 | Thông báo cho người dùng chỉ hiện trong web. Email chỉ dùng để báo khẩn cho Super Admin | ✅ D-60 |
+| BR-NOTI-02 | Sự kiện có thông báo: bình luận mới vào bài của mình; trả lời bình luận của mình; cảm xúc vào bài / bình luận của mình; người khác bình luận vào bài mình đã từng bình luận; kết quả kiểm duyệt (BR-OWN-04). Không tự báo hành động của chính mình | ✅ D-101 |
+| BR-NOTI-03 | Gộp: sự kiện cùng loại trên cùng nội dung thành **một** thông báo ("Minh, Lan và 10 người khác…"); có sự kiện mới thì cập nhật, chuyển lại chưa đọc, đẩy lên đầu | ✅ D-101 |
+| BR-NOTI-04 | Người thực hiện ẩn danh luôn hiện "Ẩn danh", kể cả khi gộp tên; tác giả ẩn danh thả cảm xúc vào chính nội dung của mình cũng hiện "Ẩn danh" | ✅ D-101, D-93 |
+| BR-NOTI-05 | Người dùng tắt được thông báo của từng bài | ✅ D-101 |
+| BR-NOTI-06 | Không đẩy tức thì: trình duyệt hỏi số chưa đọc khoảng 30–60 giây một lần và khi quay lại tab. Không có push notification trong MVP | ✅ D-101 |
 
 ---
 
@@ -145,6 +157,8 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 |---|---|---|
 | BR-REACT-01 | 5 loại: thích, thương, haha, wow, buồn. Mỗi người một cảm xúc trên mỗi bài, đổi hoặc bỏ được | ✅ D-61 |
 | BR-REACT-02 | Thả cảm xúc được cả trên bình luận, cùng 5 loại, mỗi người một cảm xúc trên mỗi bình luận | ✅ D-78 |
+| BR-REACT-03 | Có danh sách người đã thả cảm xúc, lọc được theo loại; **chỉ người đã đăng nhập** xem được | ✅ D-91, D-92 |
+| BR-REACT-04 | Tác giả của một nội dung ẩn danh thả cảm xúc vào **chính nội dung đó**: vẫn đếm, trong danh sách hiện "Ẩn danh" thay vì tên. Áp dụng cho cả bài và bình luận | ✅ D-93 |
 
 ---
 
@@ -188,3 +202,4 @@ Vòng đời đầy đủ: [post-lifecycle.md](../sequences/post-lifecycle.md), 
 | BR-MEDIA-04 | Ảnh lưu tối đa ~4 megapixel, định dạng webp. Trình duyệt thu nhỏ trước khi gửi; server luôn xử lý lại (xoay theo EXIF, xoá metadata, sRGB) | ✅ D-82 |
 | BR-MEDIA-05 | Ảnh được duyệt cùng bài | ✅ D-31 |
 | BR-MEDIA-06 | Bình luận chưa có ảnh trong MVP | ✅ D-31 |
+| BR-MEDIA-07 | Mỗi người chỉ được giữ một số ảnh tải lên chưa gắn bài cùng lúc; SA cấu hình | ✅ D-97 |

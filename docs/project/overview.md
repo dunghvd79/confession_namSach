@@ -39,7 +39,7 @@ Website để học sinh một trường THPT gửi confession (công khai hoặ
 | 2 | Vòng đời bài viết, bình luận; use case | sequences/, use-cases/ | ✅ Xong (đặc tả chi tiết từng UC viết dần khi làm spec) |
 | 3 | Mô hình dữ liệu | database/ | ✅ Xong |
 | 4 | Kiến trúc và chọn công nghệ | architecture/ | ✅ Xong |
-| 5 | Đặc tả API | api/ | Tiếp theo |
+| 5 | Đặc tả API | api/ | Đang làm |
 | 6 | Màn hình và luồng UI | ui/ | |
 | 7 | Kế hoạch kiểm thử | testing/ | |
 | 8 | Bắt đầu code | backend/, frontend/ | |

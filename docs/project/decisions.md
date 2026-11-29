@@ -86,3 +86,22 @@ Ghi theo thứ tự thời gian. Khi một quyết định bị thay đổi, kh�
 | D-80 | 29/11/2026 | Email khẩn gửi bằng địa chỉ gửi thử của Resend tới chính email của SA, không cần tên miền; kiểm tra lại lúc code | ✅ | [system-overview](../architecture/system-overview.md) |
 | D-81 | 29/11/2026 | Cron dùng **cron-job.org** thay cho GitHub Actions (repo public không có commit 60 ngày thì GitHub tắt lịch; lịch GitHub hay trễ). 4 việc: nhắc yêu cầu khẩn (15 phút), dọn thông báo, dọn phiên hết hạn, dọn ảnh không gắn bài (hằng ngày) | ✅ | [system-overview](../architecture/system-overview.md) |
 | D-82 | 29/11/2026 | Tải ảnh theo phương án A: trình duyệt thu nhỏ + chuyển webp (~85%), mỗi ảnh một request; server xử lý lại bằng sharp (xoay theo EXIF rồi xoá metadata, sRGB, webp ~90%). Giới hạn **tối đa ~4 megapixel** thay cho cạnh dài 1920px (giữ nét ảnh chụp màn hình dài); ảnh gốc chọn từ máy **≤ 15MB** | ✅ | [system-overview](../architecture/system-overview.md), BR-MEDIA |
+| D-83 | 29/11/2026 | Phân trang: cursor cho danh sách thay đổi liên tục (kho bài, bình luận, thông báo, hàng chờ); số trang cho bảng quản trị | ✅ | [api](../api/README.md) |
+| D-84 | 29/11/2026 | Mỗi chuyển trạng thái là một endpoint hành động riêng (`POST .../approve`, `/reject`, `/hide`), không dùng `PATCH { status }` | ✅ | [api](../api/README.md) |
+| D-85 | 29/11/2026 | Endpoint quản trị nằm dưới `/admin/*`, schema response tách riêng khỏi API công khai | ✅ | [api](../api/README.md) |
+| D-86 | 29/11/2026 | Đường dẫn bài: công khai dùng mã `#N`, tác giả / quản trị dùng UUID | ✅ | [api](../api/README.md) |
+| D-87 | 29/11/2026 | Cấu trúc response: thành công `{ data, meta }`, lỗi `{ error: { code, message, fields, details } }`; không có trường `success` | ✅ | [api](../api/README.md) |
+| D-88 | 29/11/2026 | Xử lý lỗi tập trung ở cả hai phía: danh mục mã lỗi (mã, HTTP, câu tiếng Việt mặc định) trong `shared`; bộ lọc lỗi toàn cục NestJS; frontend gọi API qua một hàm duy nhất; lỗi không lường trước không lộ chi tiết; log không chứa nội dung, danh tính, email | ✅ | [api](../api/README.md) |
+| D-89 | 29/11/2026 | Thêm 6 endpoint sau rà soát: `POST /me/avatar`, `GET /me/private-profile`, `GET /admin/comments/{id}`, `GET /admin/users/{id}`, `GET /admin/summary`, `GET /health` | ✅ | [endpoints](../api/endpoints.md) |
+| D-90 | 29/11/2026 | Giới hạn số báo cáo mỗi người theo giờ, giá trị do SA cấu hình, không ghi trong repo | ✅ | BR-REP-04 |
+| D-91 | 29/11/2026 | Có danh sách "ai đã thả cảm xúc" trên bài và bình luận (như Facebook) | ✅ | BR-REACT-03 |
+| D-92 | 29/11/2026 | Danh sách người thả cảm xúc chỉ người đã đăng nhập xem được | ✅ | BR-REACT-03 |
+| D-93 | 29/11/2026 | Tác giả ẩn danh thả cảm xúc vào chính nội dung ẩn danh của mình (bài hoặc bình luận): vẫn đếm, trong danh sách hiện "Ẩn danh" thay vì tên, như Facebook | ✅ | BR-REACT-04 |
+| D-94 | 29/11/2026 | Độ dài: bài 10–5000 ký tự, bình luận 1–1000 ký tự | ✅ | BR-POST-03, BR-CMT-09 |
+| D-95 | 29/11/2026 | Người gửi tự chọn chủ đề (không bắt buộc); Moderator đổi được khi duyệt | ✅ | BR-POST-04 |
+| D-96 | 29/11/2026 | Bộ lọc từ khoá áp dụng cả bài viết: từ cấm chặn ngay lúc gửi; từ nghi vấn vẫn vào hàng chờ và được tô sáng cho Moderator | ✅ | BR-POST-05 |
+| D-97 | 29/11/2026 | Giới hạn số ảnh tải lên chưa gắn bài của mỗi người, SA cấu hình | ✅ | BR-MEDIA-07 |
+| D-98 | 29/11/2026 | Lý do từ chối / ẩn dùng chung một danh sách: Spam; Quấy rối / bắt nạt; Người lớn / bạo lực; Lộ thông tin cá nhân hoặc nêu tên thật người khác; Không phù hợp nội quy; Trùng lặp; Khác (bắt buộc ghi chú) | ✅ | BR-MOD-04 |
+| D-99 | 29/11/2026 | Quy tắc không tự duyệt áp dụng cả bình luận: không tự duyệt bình luận chờ của mình, không tự giữ lại bình luận của mình bị báo cáo | ✅ | BR-OWN-05 |
+| D-100 | 29/11/2026 | Nhãn "Tác giả" trên bình luận của người viết bài; **không** gắn khi bài ẩn danh mà bình luận công khai (tránh lộ danh tính) | ✅ | BR-CMT-10 |
+| D-101 | 29/11/2026 | Thông báo kiểu Facebook: báo bình luận mới vào bài mình, trả lời bình luận mình, cảm xúc vào bài / bình luận mình, người khác bình luận vào bài mình đã bình luận, kết quả kiểm duyệt; **gộp** sự kiện cùng loại trên cùng nội dung; tắt thông báo theo bài; người ẩn danh luôn hiện "Ẩn danh"; trình duyệt hỏi số chưa đọc ~30–60 giây (không đẩy tức thì, không push notification trong MVP) | ✅ | BR-NOTI-02..06 |

@@ -10,6 +10,7 @@ erDiagram
     users ||--o| user_private_profiles : "có (tuỳ chọn)"
     users ||--o{ sessions : ""
     users ||--o{ posts : "viết"
+    users ||--o{ post_images : "tải lên"
     users ||--o{ comments : "viết"
     users ||--o{ post_reactions : ""
     users ||--o{ comment_reactions : ""
@@ -113,7 +114,7 @@ erDiagram
 
 Bảng không vẽ quan hệ cho gọn: `topics`, `post_images`, `reports`, `notifications`, `account_deletion_requests`, `moderator_emails`, `settings`, `counters`.
 
-Tổng cộng 18 bảng.
+Tổng cộng 20 bảng.
 
 ## Từ điển dữ liệu
 
@@ -153,7 +154,7 @@ Tổng cộng 18 bảng.
 | `withdrawn_at` | | BR-OWN-02 |
 | `resubmitted_from_id` | Bài mới tạo từ nút "Gửi lại" | D-52 |
 
-**`post_images`**: `post_id`, `storage_key` (R2), `width`, `height`, `size_bytes`, `position` (1–4) (BR-MEDIA).
+**`post_images`**: `uploader_id`, `post_id` (**NULL** khi mới tải lên, chưa gắn vào bài), `storage_key` (R2), `width`, `height`, `size_bytes`, `position` (1–4), `created_at`, `attached_at`. Ảnh được tải lên **trước** khi bài được tạo (D-82), nên `post_id` để trống cho tới lúc gửi bài; cron dọn ảnh chưa gắn quá 24 giờ (BR-MEDIA, D-81).
 
 **`comments`**
 
@@ -184,7 +185,11 @@ Bình luận **không** có cột lặp lại trạng thái của bài; việc �
 
 ### Hệ thống
 
-**`notifications`**: `user_id`, `type`, `payload` (jsonb), `read_at`, `created_at`. Giữ 90 ngày (D-70).
+**`notifications`**: một dòng cho mỗi **nhóm** thông báo (BR-NOTI-03). Cột: `user_id`, `type`, `target_type`, `target_id`, `actor_count`, `payload` (jsonb, dữ liệu phụ như lý do kiểm duyệt), `read_at`, `updated_at` (thời điểm sự kiện mới nhất, dùng sắp xếp), `created_at`. Chỉ mục duy nhất (`user_id`, `type`, `target_type`, `target_id`) cho các loại được gộp. Giữ 90 ngày (D-70).
+
+**`notification_actors`**: `notification_id`, `actor_id`, `is_anonymous`, `created_at`; khoá chính ghép (`notification_id`, `actor_id`). Lưu ai đã gây ra sự kiện để dựng câu "Minh, Lan và 10 người khác". Người ẩn danh được dựng thành "Ẩn danh" bằng hàm hiển thị tác giả chung (BR-NOTI-04, D-71).
+
+**`post_notification_mutes`**: `user_id`, `post_id`, `created_at`; khoá chính ghép. Người đã tắt thông báo của bài (BR-NOTI-05).
 
 **`settings`**: `key` (khoá chính), `value` (jsonb, kiểm tra bằng schema Zod theo từng khoá), `updated_by`, `updated_at`. Chứa nội quy, thông tin trường, ngưỡng chống spam, danh sách từ cấm / nghi vấn (D-70, D-43).
 
@@ -200,9 +205,11 @@ Bình luận **không** có cột lặp lại trạng thái của bài; việc �
 | `posts` | (`status`, `created_at`) | Hàng chờ, cũ nhất trước (BR-MOD-01) |
 | `posts` | (`author_id`, `created_at`) | "Bài của tôi", đếm 24 giờ trượt (D-72) |
 | `posts` | GIN trigram trên `search_text` | Tìm kiếm (D-69) |
+| `post_images` | (`uploader_id`, `post_id`, `created_at`) | Đếm ảnh chưa gắn của một người; cron dọn ảnh |
 | `comments` | (`post_id`, `parent_id`, `created_at`) | Hiện bình luận theo cây |
 | `comments` | (`author_id`, `created_at`) | Giới hạn bình luận / phút |
 | `comment_reactions` | (`comment_id`) | Đếm cảm xúc bình luận |
 | `blocks` | (`user_id`, `lifted_at`, `ends_at`) | Kiểm tra đang bị khoá |
 | `identity_requests` | (`status`, `created_at`) | Hàng chờ của SA, cron nhắc khẩn |
 | `audit_logs` | (`target_type`, `target_id`), (`action`, `created_at`) | Tra nhật ký, đếm minh bạch |
+| `notifications` | (`user_id`, `read_at`, `updated_at`) | Danh sách và số chưa đọc |
